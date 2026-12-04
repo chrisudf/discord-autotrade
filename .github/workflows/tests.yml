@@ -25,5 +25,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
+      # ops/ 下的 watchdog/launcher 是 zsh 脚本，测试会真跑它们（pmset 等已打桩）
+      - run: sudo apt-get install -y --no-install-recommends zsh
       - run: pip install -r requirements.txt
       - run: python -m pytest tests/ -q
